@@ -1,0 +1,18 @@
+{
+  "service_name": "nginx",
+  "description": "Adaptive profile for Nginx Reverse Proxy / Web Server",
+  "sysctl": {
+    "net.ipv4.ip_local_port_range": "1024 65535",
+    "net.ipv4.tcp_tw_reuse": "1",
+    "net.ipv4.tcp_fin_timeout": "15",
+    "net.core.default_qdisc": "fq",
+    "net.ipv4.tcp_congestion_control": "bbr",
+    "net.ipv4.tcp_syncookies": "1"
+  },
+  "limits": [
+    { "domain": "*", "type": "soft", "item": "nofile", "value": "auto" },
+    { "domain": "*", "type": "hard", "item": "nofile", "value": "auto" },
+    { "domain": "root", "type": "soft", "item": "nofile", "value": "auto" },
+    { "domain": "root", "type": "hard", "item": "nofile", "value": "auto" }
+  ]
+}
